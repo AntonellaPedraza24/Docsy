@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { getDemoUsers } from '../services/api'
+import { getDemoUsers, getErrorMessage } from '../services/api'
 import type { DemoUser } from '../types/docsy'
 import { DemoUserContext } from './DemoUserContext'
 
@@ -22,7 +22,9 @@ export function DemoUserProvider({ children }: { children: ReactNode }) {
         setCurrentUserId(nextId)
         if (nextId) localStorage.setItem('docsy.userId', String(nextId))
       })
-      .catch(() => setError('No se pudo conectar con Docsy. Verificá que la API esté iniciada.'))
+      .catch((reason: unknown) => {
+        setError(`${getErrorMessage(reason)} Verificá VITE_API_URL y CORS en la configuración del backend.`)
+      })
       .finally(() => setLoading(false))
   }, [])
 

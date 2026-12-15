@@ -105,7 +105,7 @@ No se ejecutó ni publicó ningún deployment. Configurá **dos servicios** desd
    |---|---|
    | `ASPNETCORE_ENVIRONMENT` | `Production` |
    | `ConnectionStrings__Docsy` | `Data Source=/data/docsy.db` |
-   | `CORS_ALLOWED_ORIGINS` | `https://<dominio-publico-del-frontend>` |
+   | `CORS_ALLOWED_ORIGINS` | `https://docsy-frontend-production.up.railway.app` |
    | `RAILWAY_RUN_UID` | `0` (el volumen se monta como root y SQLite debe poder escribir allí) |
 
    Railway asigna `PORT` automáticamente; no lo fijes manualmente. El contenedor enlaza ASP.NET Core a ese puerto. Generá un dominio público para la API y configurá el healthcheck path del servicio como `/health`.
@@ -114,8 +114,8 @@ No se ejecutó ni publicó ningún deployment. Configurá **dos servicios** desd
 ### Servicio frontend
 
 1. Usá el Dockerfile raíz `Dockerfile` (se detecta automáticamente), con el contexto en la raíz del repositorio.
-2. Configurá `VITE_API_URL=https://<dominio-publico-del-backend>` en las variables del servicio. El Dockerfile lo pasa como build argument a Vite; es el origen, sin el sufijo `/api`.
-3. Generá un dominio público para el frontend. Usá exactamente ese origen en `CORS_ALLOWED_ORIGINS` del backend.
+2. Configurá `VITE_API_URL=https://docsy-backend-production.up.railway.app` como variable disponible durante el build del frontend. El Dockerfile la pasa como argumento a Vite; es el origen, sin el sufijo `/api`. El Dockerfile incluye ese dominio como valor predeterminado, pero la variable de build permite cambiarlo; luego de modificarla, reconstruí y redeplegá el frontend porque Vite incorpora la URL en los archivos estáticos.
+3. Generá un dominio público para el frontend. Para el dominio actual, configurá `CORS_ALLOWED_ORIGINS=https://docsy-frontend-production.up.railway.app` en el backend.
 
 El Nginx del frontend también escucha el `PORT` asignado por Railway. El API y el frontend se comunican directamente desde el navegador por HTTPS; CORS permite el origen del frontend.
 

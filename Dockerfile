@@ -3,7 +3,7 @@ WORKDIR /app
 COPY frontend/package*.json ./
 RUN npm ci
 COPY frontend/ ./
-ARG VITE_API_URL
+ARG VITE_API_URL=https://docsy-backend-production.up.railway.app
 ENV VITE_API_URL=${VITE_API_URL}
 RUN npm run build
 
