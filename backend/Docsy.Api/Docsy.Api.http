@@ -1,0 +1,6 @@
+@Docsy.Api_HostAddress = http://localhost:5062
+
+GET {{Docsy.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

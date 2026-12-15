@@ -1,0 +1,14 @@
+**/node_modules
+**/bin
+**/obj
+**/dist
+**/App_Data
+**/*.db
+**/*.db-shm
+**/*.db-wal
+.git
+.vs
+.idea
+.env
+.env.*
+!.env.example
