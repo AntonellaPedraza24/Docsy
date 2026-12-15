@@ -25,7 +25,7 @@ Set-Location ..
 
 La API toma la conexión SQLite de `ConnectionStrings:Docsy` en [appsettings.json](./backend/Docsy.Api/appsettings.json); por defecto crea `backend\Docsy.Api\App_Data\docsy.db` al iniciar y usa `EnsureCreated` (no aplica migraciones). Se puede sobrescribir mediante la variable de entorno `ConnectionStrings__Docsy`.
 
-El frontend usa rutas relativas `/api`. Vite reenvía esas solicitudes a `http://localhost:5062`; para una API remota, definí `VITE_API_URL` antes de compilar. En Docker, Nginx reenvía `/api` al servicio backend y SQLite se guarda en el volumen `docsy-data`.
+El frontend solicita rutas `/api`. Durante el desarrollo, Vite las reenvía a `http://localhost:5062`; para desplegarlo, configurá `VITE_API_URL` con el origen público de la API. Nginx solo sirve el frontend estático y resuelve las rutas SPA; SQLite se guarda en el volumen `docsy-data` de Compose.
 
 ## Ejecución de backend y frontend
 
@@ -75,7 +75,7 @@ npm run lint
 
 ## Docker Compose local
 
-Docker Compose inicia la API en `8080` internamente y el frontend en `http://localhost:8081`. Nginx reenvía `/api` al backend; la base SQLite vive en el volumen persistente `docsy-data`.
+Docker Compose publica la API en `http://localhost:8080` y el frontend en `http://localhost:8081`. Nginx solo sirve los archivos estáticos y las rutas SPA; el frontend llama directamente a la API usando `VITE_API_URL`. La base SQLite vive en el volumen persistente `docsy-data`.
 
 ```powershell
 docker compose up --build -d
@@ -83,7 +83,7 @@ docker compose up --build -d
 
 `docker compose down` conserva el volumen. **No uses `docker compose down -v`** si necesitás conservar los documentos; ese comando elimina también el volumen.
 
-Para desarrollo local, dejá `VITE_API_URL` sin definir y se usará el proxy de Nginx. Si necesitás compilar el frontend contra una API remota:
+En Compose, `VITE_API_URL` usa `http://localhost:8080` por defecto. Si necesitás compilar el frontend contra otra API:
 
 ```powershell
 $env:VITE_API_URL = "https://<dominio-publico-del-backend>"

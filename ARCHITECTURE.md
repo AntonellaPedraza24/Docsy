@@ -17,7 +17,7 @@ Docsy es una aplicación web para crear, editar, importar y compartir documentos
 - **Errores HTTP:** middleware global que transforma excepciones de dominio y validación en respuestas `ProblemDetails` consistentes. No devolver detalles internos de excepciones.
 - **Importación:** API recibe TXT/Markdown y valida extensión, longitud y tamaño; el cliente convierte Markdown con `marked`, lo sanitiza con `DOMPurify` usando una lista de etiquetas permitidas y TipTap lo interpreta. TXT se escapa como texto y se convierte en párrafos. El contenido importado se guarda como documento editable.
 - **Testing:** pruebas unitarias xUnit para reglas de permisos, validaciones y conflictos de versión. Mantener el proyecto de pruebas pequeño y enfocado.
-- **Despliegue:** Docker Compose local con frontend estático en Nginx, proxy `/api` al backend y volumen persistente para SQLite. En Railway se usan servicios separados, configuración de CORS por origen, puertos asignados en runtime y volumen del backend montado en `/data`. El healthcheck público `/health` confirma que la API está disponible luego de inicializar SQLite. Mantener una sola instancia de API porque SQLite es un archivo compartido.
+- **Despliegue:** Docker Compose local con frontend estático en Nginx, API publicada en el host y URL de API configurada en el build del frontend; SQLite usa un volumen persistente. En Railway se usan servicios separados, configuración de CORS por origen, puertos asignados en runtime y volumen del backend montado en `/data`. El healthcheck público `/health` confirma que la API está disponible luego de inicializar SQLite. Mantener una sola instancia de API porque SQLite es un archivo compartido.
 
 ## Componentes y responsabilidades
 
